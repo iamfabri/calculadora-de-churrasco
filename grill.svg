@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <style>
+    .ember { animation: glow 1.8s ease-in-out infinite alternate; }
+    .smoke { animation: rise 3.6s ease-in-out infinite; opacity: 0; }
+    .b { animation-delay: .6s; } .c { animation-delay: 1.2s; }
+    @keyframes glow { from { opacity: .55 } to { opacity: 1 } }
+    @keyframes rise { 0% { opacity: 0; transform: translateY(12px) } 40% { opacity: .55 } 100% { opacity: 0; transform: translateY(-14px) } }
+    @media (prefers-reduced-motion: reduce) { .ember { animation: none } .smoke { animation: none; opacity: .4 } }
+  </style>
+  <g fill="none" stroke="#a89a90" stroke-width="6" stroke-linecap="round">
+    <path class="smoke" d="M112 66c-12-14 12-22 0-40"/>
+    <path class="smoke b" d="M162 62c-12-14 12-22 0-40"/>
+    <path class="smoke c" d="M212 66c-12-14 12-22 0-40"/>
+  </g>
+  <path d="M104 160 82 212M216 160l22 52M160 168v32" stroke="#6b5a50" stroke-width="9" stroke-linecap="round"/>
+  <path d="M54 102h212c0 42-44 68-106 68S54 144 54 102z" fill="#3a2b24"/>
+  <g class="ember" fill="#ff7a1a"><circle cx="96" cy="108" r="11"/><circle cx="142" cy="112" r="13"/><circle cx="192" cy="108" r="12"/><circle cx="232" cy="110" r="9"/></g>
+  <g class="ember b" fill="#ffc13d"><circle cx="118" cy="113" r="9"/><circle cx="168" cy="108" r="10"/><circle cx="214" cy="114" r="10"/></g>
+  <path d="M42 98h236" stroke="#8d7f76" stroke-width="7" stroke-linecap="round"/>
+  <g stroke-linecap="round">
+    <path d="M66 82h82" stroke="#c9b8a8" stroke-width="5"/>
+    <g fill="#a8391c"><rect x="80" y="70" width="18" height="24" rx="6"/><rect x="101" y="70" width="18" height="24" rx="6"/><rect x="122" y="70" width="18" height="24" rx="6"/></g>
+    <path d="M182 84c18 12 46 12 64 0" fill="none" stroke="#c4562b" stroke-width="17"/>
+  </g>
+</svg>

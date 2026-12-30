@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de Asado</title>
+  <meta name="description" content="Di quién viene y cuánto dura: la lista de carne, bebida, carbón y hielo sale al instante.">
+  <link rel="canonical" href="https://iamfabri.com/calculadora-de-churrasco/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://iamfabri.com/calculadora-de-churrasco/">
+  <link rel="alternate" hreflang="en" href="https://iamfabri.com/calculadora-de-churrasco/en/">
+  <link rel="alternate" hreflang="es" href="https://iamfabri.com/calculadora-de-churrasco/es/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iamfabri.com/calculadora-de-churrasco/es/">
+  <meta property="og:title" content="Calculadora de Asado">
+  <meta property="og:description" content="Di quién viene y cuánto dura: la lista de carne, bebida, carbón y hielo sale al instante.">
+  <meta property="og:image" content="https://iamfabri.com/calculadora-de-churrasco/og-es.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch {}</script>
+  <link rel="stylesheet" href="../style.css?v=8">
+  <script src="../app.js?v=10" defer></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../" lang="pt-BR" hreflang="pt-BR" aria-label="Versão em português">PT</a>
+      <a href="../en/" lang="en" hreflang="en" aria-label="English version">EN</a>
+      <button type="button" id="theme" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"></path></svg></button>
+    </nav>
+    <img src="../grill.svg" alt="" width="320" height="220">
+    <h1>Calculadora de Asado</h1>
+    <p>Que no falte carne ni sobre media vaca.</p>
+  </header>
+  <main>
+    <form class="card" id="form">
+      <h2>Quién viene</h2>
+      <div class="row">
+          <label for="men">Hombres</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-for="men" aria-label="Quitar uno: Hombres">−</button>
+            <input id="men" type="number" inputmode="numeric" min="0" max="999" value="4">
+            <button type="button" data-step="1" data-for="men" aria-label="Sumar uno: Hombres">+</button>
+          </div>
+        </div>
+      <div class="row">
+          <label for="women">Mujeres</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-for="women" aria-label="Quitar uno: Mujeres">−</button>
+            <input id="women" type="number" inputmode="numeric" min="0" max="999" value="4">
+            <button type="button" data-step="1" data-for="women" aria-label="Sumar uno: Mujeres">+</button>
+          </div>
+        </div>
+      <div class="row">
+          <label for="kids">Niños</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-for="kids" aria-label="Quitar uno: Niños">−</button>
+            <input id="kids" type="number" inputmode="numeric" min="0" max="999" value="2">
+            <button type="button" data-step="1" data-for="kids" aria-label="Sumar uno: Niños">+</button>
+          </div>
+        </div>
+      <div class="row">
+          <label for="drinkers">Adultos que toman cerveza</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-for="drinkers" aria-label="Quitar uno: Adultos que toman cerveza">−</button>
+            <input id="drinkers" type="number" inputmode="numeric" min="0" max="999" value="5">
+            <button type="button" data-step="1" data-for="drinkers" aria-label="Sumar uno: Adultos que toman cerveza">+</button>
+          </div>
+        </div>
+      <fieldset>
+        <legend>Cuánto dura el asado</legend>
+        <div class="segments"><label><input type="radio" name="duration" value="0" checked><span>Hasta 4&nbsp;h</span></label><label><input type="radio" name="duration" value="1"><span>4 a 6&nbsp;h</span></label><label><input type="radio" name="duration" value="2"><span>Más de&nbsp;6&nbsp;h</span></label></div>
+      </fieldset>
+    <fieldset>
+        <legend>Cuánto come y toma el grupo</legend>
+        <div class="segments four"><label><input type="radio" name="appetite" value="light"><span>Poco</span></label><label><input type="radio" name="appetite" value="standard" checked><span>Estándar</span></label><label><input type="radio" name="appetite" value="big"><span>Mucho</span></label><label><input type="radio" name="appetite" value="custom"><span>A mi manera</span></label></div>
+      </fieldset>
+    </form>
+    <section class="card" id="custom" hidden>
+      <p class="hint">Valores para hasta 4 h. Un asado más largo suma sobre ellos.</p>
+      <label class="row" for="per-men">Carne por hombre (g)<input id="per-men" data-per="men" type="number" inputmode="decimal" min="0" max="10000" step="50" value="450"></label><label class="row" for="per-women">Carne por mujer (g)<input id="per-women" data-per="women" type="number" inputmode="decimal" min="0" max="10000" step="50" value="350"></label><label class="row" for="per-kids">Carne por niño (g)<input id="per-kids" data-per="kids" type="number" inputmode="decimal" min="0" max="10000" step="50" value="200"></label><label class="row" for="per-garlic">Pan de ajo por persona<input id="per-garlic" data-per="garlic" type="number" inputmode="decimal" min="0" max="10000" step="0.5" value="1"></label><label class="row" for="per-beer">Cerveza por quien toma (L)<input id="per-beer" data-per="beer" type="number" inputmode="decimal" min="0" max="10000" step="0.1" value="1.5"></label><label class="row" for="per-soda">Gaseosa por adulto sin cerveza (L)<input id="per-soda" data-per="soda" type="number" inputmode="decimal" min="0" max="10000" step="0.1" value="1"></label><label class="row" for="per-water">Agua por persona (L)<input id="per-water" data-per="water" type="number" inputmode="decimal" min="0" max="10000" step="0.1" value="0.5"></label><label class="row" for="per-coal">Carbón por kg de carne (kg)<input id="per-coal" data-per="coal" type="number" inputmode="decimal" min="0" max="10000" step="0.1" value="1"></label><label class="row" for="per-chill">Hielo por litro (kg)<input id="per-chill" data-per="chill" type="number" inputmode="decimal" min="0" max="10000" step="0.1" value="0.5"></label>
+      <button type="button" id="reset">Volver al cálculo estándar</button>
+    </section>
+    <section class="card" aria-live="polite">
+      <h2>Lista de compras</h2>
+      <h3>Comida</h3>
+      <ul><li aria-atomic="true"><span class="name">Carne vacuna</span> <span class="amount" data-item="beef">0</span></li><li aria-atomic="true"><span class="name">Pollo</span> <span class="amount" data-item="chicken">0</span></li><li aria-atomic="true"><span class="name">Chorizo</span> <span class="amount" data-item="sausage">0</span></li><li aria-atomic="true"><span class="name">Pan de ajo</span> <span class="amount" data-item="garlic">0</span></li></ul>
+      <h3>Bebidas</h3>
+      <ul><li aria-atomic="true"><span class="name">Cerveza</span> <span class="amount" data-item="beer">0</span></li><li aria-atomic="true"><span class="name">Gaseosa o jugo</span> <span class="amount" data-item="soda">0</span></li><li aria-atomic="true"><span class="name">Agua</span> <span class="amount" data-item="water">0</span></li></ul>
+      <h3>No olvides</h3>
+      <ul><li aria-atomic="true"><span class="name">Carbón</span> <span class="amount" data-item="coal">0</span></li><li aria-atomic="true"><span class="name">Hielo</span> <span class="amount" data-item="ice">0</span></li></ul>
+      <a id="share" class="share" target="_blank" rel="noopener">Enviar la lista por WhatsApp</a>
+    </section>
+  </main>
+  <footer>
+    <p>Valores de referencia, reunidos de guías de asado de varios países. El consumo cambia de un grupo a otro: para un cálculo más preciso, usa “A mi manera”. <strong>Bebe con moderación.</strong></p>
+    <p>Hecho por <a href="https://iamfabri.com/">Fabri</a> · <a href="contact/">Contacto</a> · <a href="privacy/">Privacidad</a></p>
+  </footer>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0e0088aa34c24d6bae50ff8787f3a145"}'></script>
+</body>
+</html>

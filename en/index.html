@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BBQ Calculator</title>
+  <meta name="description" content="Say who is coming and for how long: the meat, drinks, charcoal and ice list appears right away.">
+  <link rel="canonical" href="https://iamfabri.com/calculadora-de-churrasco/en/">
+  <link rel="alternate" hreflang="pt-BR" href="https://iamfabri.com/calculadora-de-churrasco/">
+  <link rel="alternate" hreflang="en" href="https://iamfabri.com/calculadora-de-churrasco/en/">
+  <link rel="alternate" hreflang="es" href="https://iamfabri.com/calculadora-de-churrasco/es/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iamfabri.com/calculadora-de-churrasco/en/">
+  <meta property="og:title" content="BBQ Calculator">
+  <meta property="og:description" content="Say who is coming and for how long: the meat, drinks, charcoal and ice list appears right away.">
+  <meta property="og:image" content="https://iamfabri.com/calculadora-de-churrasco/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch {}</script>
+  <link rel="stylesheet" href="../style.css?v=8">
+  <script src="../app.js?v=10" defer></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../" lang="pt-BR" hreflang="pt-BR" aria-label="Versão em português">PT</a>
+      <a href="../es/" lang="es" hreflang="es" aria-label="Versión en español">ES</a>
+      <button type="button" id="theme" aria-label="Switch between light and dark theme" title="Switch between light and dark theme"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"></path></svg></button>
+    </nav>
+    <img src="../grill.svg" alt="" width="320" height="220">
+    <h1>BBQ Calculator</h1>
+    <p>Sorting out the barbie: how much to buy so nobody goes home hungry.</p>
+  </header>
+  <main>
+    <form class="card" id="form">
+      <h2>Who's coming</h2>
+      <div class="row">
+          <label for="men">Men</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-for="men" aria-label="Remove one: Men">−</button>
+            <input id="men" type="number" inputmode="numeric" min="0" max="999" value="4">
+            <button type="button" data-step="1" data-for="men" aria-label="Add one: Men">+</button>
+          </div>
+        </div>
+      <div class="row">
+          <label for="women">Women</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-for="women" aria-label="Remove one: Women">−</button>
+            <input id="women" type="number" inputmode="numeric" min="0" max="999" value="4">
+            <button type="button" data-step="1" data-for="women" aria-label="Add one: Women">+</button>
+          </div>
+        </div>
+      <div class="row">
+          <label for="kids">Kids</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-for="kids" aria-label="Remove one: Kids">−</button>
+            <input id="kids" type="number" inputmode="numeric" min="0" max="999" value="2">
+            <button type="button" data-step="1" data-for="kids" aria-label="Add one: Kids">+</button>
+          </div>
+        </div>
+      <div class="row">
+          <label for="drinkers">Adults drinking beer</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-for="drinkers" aria-label="Remove one: Adults drinking beer">−</button>
+            <input id="drinkers" type="number" inputmode="numeric" min="0" max="999" value="5">
+            <button type="button" data-step="1" data-for="drinkers" aria-label="Add one: Adults drinking beer">+</button>
+          </div>
+        </div>
+      <fieldset>
+        <legend>How long is the barbie</legend>
+        <div class="segments"><label><input type="radio" name="duration" value="0" checked><span>Up to 4&nbsp;h</span></label><label><input type="radio" name="duration" value="1"><span>4 to 6&nbsp;h</span></label><label><input type="radio" name="duration" value="2"><span>Over&nbsp;6&nbsp;h</span></label></div>
+      </fieldset>
+    <fieldset>
+        <legend>How much your crowd eats and drinks</legend>
+        <div class="segments four"><label><input type="radio" name="appetite" value="light"><span>Light</span></label><label><input type="radio" name="appetite" value="standard" checked><span>Rule of thumb</span></label><label><input type="radio" name="appetite" value="big"><span>Big eaters</span></label><label><input type="radio" name="appetite" value="custom"><span>My numbers</span></label></div>
+      </fieldset>
+    </form>
+    <section class="card" id="custom" hidden>
+      <p class="hint">Values for up to 4 h. A longer barbie adds on top of them.</p>
+      <label class="row" for="per-men">Meat per man (g)<input id="per-men" data-per="men" type="number" inputmode="decimal" min="0" max="10000" step="50" value="450"></label><label class="row" for="per-women">Meat per woman (g)<input id="per-women" data-per="women" type="number" inputmode="decimal" min="0" max="10000" step="50" value="350"></label><label class="row" for="per-kids">Meat per kid (g)<input id="per-kids" data-per="kids" type="number" inputmode="decimal" min="0" max="10000" step="50" value="200"></label><label class="row" for="per-garlic">Garlic bread per person<input id="per-garlic" data-per="garlic" type="number" inputmode="decimal" min="0" max="10000" step="0.5" value="1"></label><label class="row" for="per-beer">Beer per drinker (L)<input id="per-beer" data-per="beer" type="number" inputmode="decimal" min="0" max="10000" step="0.1" value="1.5"></label><label class="row" for="per-soda">Soft drink per non-drinking adult (L)<input id="per-soda" data-per="soda" type="number" inputmode="decimal" min="0" max="10000" step="0.1" value="1"></label><label class="row" for="per-water">Water per person (L)<input id="per-water" data-per="water" type="number" inputmode="decimal" min="0" max="10000" step="0.1" value="0.5"></label><label class="row" for="per-coal">Charcoal per kg of meat (kg)<input id="per-coal" data-per="coal" type="number" inputmode="decimal" min="0" max="10000" step="0.1" value="1"></label><label class="row" for="per-chill">Ice per litre (kg)<input id="per-chill" data-per="chill" type="number" inputmode="decimal" min="0" max="10000" step="0.1" value="0.5"></label>
+      <button type="button" id="reset">Back to the rule of thumb</button>
+    </section>
+    <section class="card" aria-live="polite">
+      <h2>Shopping list</h2>
+      <h3>Food</h3>
+      <ul><li aria-atomic="true"><span class="name">Beef</span> <span class="amount" data-item="beef">0</span></li><li aria-atomic="true"><span class="name">Chicken</span> <span class="amount" data-item="chicken">0</span></li><li aria-atomic="true"><span class="name">Snags (sausages)</span> <span class="amount" data-item="sausage">0</span></li><li aria-atomic="true"><span class="name">Garlic bread</span> <span class="amount" data-item="garlic">0</span></li></ul>
+      <h3>Drinks</h3>
+      <ul><li aria-atomic="true"><span class="name">Beer</span> <span class="amount" data-item="beer">0</span></li><li aria-atomic="true"><span class="name">Soft drink or juice</span> <span class="amount" data-item="soda">0</span></li><li aria-atomic="true"><span class="name">Water</span> <span class="amount" data-item="water">0</span></li></ul>
+      <h3>Don't forget</h3>
+      <ul><li aria-atomic="true"><span class="name">Charcoal</span> <span class="amount" data-item="coal">0</span></li><li aria-atomic="true"><span class="name">Ice</span> <span class="amount" data-item="ice">0</span></li></ul>
+      <a id="share" class="share" target="_blank" rel="noopener">Send the list on WhatsApp</a>
+    </section>
+  </main>
+  <footer>
+    <p>Reference values compiled from barbecue guides from several countries. Consumption varies from group to group: for a closer figure, use “My numbers”. <strong>Drink responsibly.</strong></p>
+    <p>Made by <a href="https://iamfabri.com/">Fabri</a> · <a href="contact/">Contact</a> · <a href="privacy/">Privacy</a></p>
+  </footer>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0e0088aa34c24d6bae50ff8787f3a145"}'></script>
+</body>
+</html>
